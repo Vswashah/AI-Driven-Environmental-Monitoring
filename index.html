@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AQI Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <style>
+    /* Add background image to body */
+    body {
+      background-image: url('{{ url_for('static', filename='bck.jpg') }}');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Ensure container remains visible */
+    .container {
+      background-color: rgba(
+        255,
+        255,
+        255,
+        0.8
+      ); /* Semi-transparent background */
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* Center the chart canvas */
+    .chart-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* Full height */
+    }
+
+    /* Reduce the size of the bar chart */
+    canvas {
+      max-width: 90%; /* Adjust the chart's width */
+      height: 1000px; /* Set the height to a smaller value */
+    }
+  </style>
+  <body>
+    <div class="container">
+      <h1 class="text-center mb-4">Air Quality Index (AQI) Dashboard</h1>
+
+      <!-- Form for fetching city and date -->
+      <form method="POST" action="/weather" class="text-center mb-4">
+        <input
+          type="text"
+          name="city"
+          placeholder="Enter city name"
+          required
+          class="form-control mb-2"
+        />
+        <input type="date" name="date" required class="form-control mb-2" />
+        <button type="submit" class="btn btn-primary">Get AQI</button>
+      </form>
+
+      <!-- AQI Results -->
+      {% if weather_data %} {% if 'popup_error' in weather_data and
+      weather_data.popup_error %}
+      <div class="alert alert-danger" role="alert">
+        {{ weather_data.error }}
+      </div>
+      {% else %}
+      <div
+        class="result text-center"
+        style="background-color: {{ weather_data.aqi_color }}; padding: 20px; border-radius: 10px; color: white;"
+      >
+        <h2>
+          {{ weather_data.city }} AQI on {{ weather_data.date }}: {{
+          weather_data.aqi }} - {{ weather_data.aqi_status }}
+        </h2>
+      </div>
+
+      <!-- Pollutants Data Table -->
+      <div class="table-responsive mt-3">
+        <table class="table table-bordered text-center">
+          <thead class="thead-dark">
+            <tr>
+              <th>Pollutant</th>
+              <th>Value (µg/m³)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CO</td>
+              <td>{{ weather_data.co }}</td>
+            </tr>
+            <tr>
+              <td>NO</td>
+              <td>{{ weather_data.no }}</td>
+            </tr>
+            <tr>
+              <td>NO₂</td>
+              <td>{{ weather_data.no2 }}</td>
+            </tr>
+            <tr>
+              <td>O₃</td>
+              <td>{{ weather_data.o3 }}</td>
+            </tr>
+            <tr>
+              <td>SO₂</td>
+              <td>{{ weather_data.so2 }}</td>
+            </tr>
+            <tr>
+              <td>PM2.5</td>
+              <td>{{ weather_data.pm2_5 }}</td>
+            </tr>
+            <tr>
+              <td>PM10</td>
+              <td>{{ weather_data.pm10 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bar Chart Centered -->
+      <div class="chart-container">
+        <canvas id="aqiBarChart"></canvas>
+      </div>
+
+      <!-- Chart.js Script -->
+      <script src="{{ url_for('static', filename='script.js') }}"></script>
+      <script>
+                const barChartLabels = ['CO', 'NO', 'NO2', 'O3', 'SO2', 'PM2.5', 'PM10'];
+                const pollutantData = [{{ weather_data.co }}, {{ weather_data.no }}, {{ weather_data.no2 }}, {{ weather_data.o3 }}, {{ weather_data.so2 }}, {{ weather_data.pm2_5 }}, {{ weather_data.pm10 }}];
+
+                // Bar Chart (Single)
+                const ctxBar = document.getElementById('aqiBarChart').getContext('2d');
+                new Chart(ctxBar, {
+                    type: 'bar',
+                    data: {
+                        labels: barChartLabels,
+                        datasets: [{
+                            label: 'Pollutant Levels (µg/m³)',
+                            data: pollutantData,
+                            backgroundColor: [
+          '#1565c0', // Dark blue
+          '#1e88e5', // Medium blue
+          '#42a5f5', // Light blue
+          '#64b5f6', // Pale blue
+          '#90caf9', // Softer blue
+          '#bbdefb', // Lighter blue
+          '#e3f2fd'  // Very light blue
+        ],
+                            borderColor: 'black',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true, // Maintain a better aspect ratio for a compact chart
+                        aspectRatio: 2, // Increases the width relative to the height
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+      </script>
+      {% endif %} {% endif %}
+    </div>
+  </body>
+</html>

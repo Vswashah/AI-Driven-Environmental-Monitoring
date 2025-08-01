@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="static/style1.css" />
+    <script src="static/script.js"></script>
+    <title>Water Quality Prediction Result</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Water Quality Prediction Result</h1>
+      <p>
+        The predicted water quality is:
+        <span id="prediction-status">{{ prediction }}</span>
+      </p>
+
+      <!-- Display the generated chart -->
+      <img
+        src="data:image/png;base64,{{ graph_url }}"
+        alt="Water Quality Prediction Chart"
+      />
+
+      <a href="/">Go Back</a>
+    </div>
+  </body>
+</html>

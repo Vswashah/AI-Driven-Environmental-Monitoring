@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Environmental Monitoring Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='stylef.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <ul>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Environmental Monitoring Dashboard</h1>
+      <p>Track the quality of Air, Water, and Land.</p>
+    </header>
+
+    <div class="container">
+      <!-- Air Section -->
+      <div class="box air-box">
+        <img
+          src="{{ url_for('static', filename='air.png') }}"
+          alt="Air Quality"
+        />
+        <h2>Air Quality</h2>
+        <p>Monitor the air quality index (AQI) and pollutants in your city.</p>
+        <a href="/index" class="button">Air Quality Index (AQI)</a>
+        <!-- Link to AQI dashboard -->
+      </div>
+
+      <!-- Water Section -->
+      <div class="box water-box">
+        <img
+          src="{{ url_for('static', filename='water.png') }}"
+          alt="Water Quality"
+        />
+        <h2>Water Quality</h2>
+        <p>
+          Track the water quality index (WQI) to ensure safe and clean water.
+        </p>
+
+        <a href="/index1" class="button">Water Quality Index (WQI)</a>
+        <!-- Link to WQI dashboard -->
+      </div>
+
+      <!-- Land Section -->
+      <div class="box land-box">
+        <img
+          src="{{ url_for('static', filename='land.png') }}"
+          alt="Land Monitoring"
+        />
+        <h2>Deforestation</h2>
+        <p>Assess Deforestation and its impact on biodiversity.</p>
+        <a href="/index_def" class="button">View Deforestation</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forest Cover Prediction Results</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        color: #4caf50;
+        margin-top: 20px;
+      }
+      .result-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 30px auto;
+      }
+      .image-container {
+        margin: 20px;
+        padding: 10px;
+        background-color: #fff;
+        border: 2px solid #ddd;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      }
+      .image-container img {
+        max-width: 100%;
+        height: auto;
+        border: 3px solid #4caf50; /* Add border to images */
+      }
+      .info-container {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+        display: inline-block;
+      }
+      p {
+        font-size: 18px;
+        color: #333;
+      }
+      .highlight {
+        font-weight: bold;
+        color: #4caf50;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Forest Cover Prediction Results</h1>
+
+    <div class="result-container">
+      <div class="image-container">
+        <h3>Original Image</h3>
+        <img src="{{ original_image }}" alt="Original Image" />
+      </div>
+
+      <div class="image-container">
+        <h3>Predicted Mask</h3>
+        <img src="{{ mask_image }}" alt="Predicted Mask" />
+      </div>
+    </div>
+
+    <div class="info-container">
+      <p>
+        Forest Cover Percentage:
+        <span class="highlight">{{ forest_cover_percentage }}%</span>
+      </p>
+    </div>
+  </body>
+</html>

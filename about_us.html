@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='stylef.css') }}"
+    />
+    <style>
+      /* Container styling */
+      .about-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Full viewport height */
+        padding: 20px;
+        background-image: 'background2.jpg'; /* Light background color */
+      }
+
+      /* Content box */
+      .about-content {
+        max-width: 800px;
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+        color: #333;
+        text-align: center; /* Center text for aesthetics */
+      }
+
+      h1 {
+        color: white;
+      }
+      h2 {
+        color: #1b481a;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Responsive design for smaller screens */
+      @media (max-width: 768px) {
+        .about-content {
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 28px;
+          text-align: center;
+          justify-content: center;
+        }
+
+        h2 {
+          font-size: 24px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <h1>About Us</h1>
+    </nav>
+    <div class="about-container">
+      <section class="about-content">
+        <h2>Who We Are</h2>
+        <p>
+          We are a passionate team of developers dedicated to providing tools
+          for monitoring and improving environmental quality. Our goal is to
+          create a sustainable future by empowering individuals and
+          organizations with data insights on air, water, and forest health.
+        </p>
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to develop smart, user-friendly solutions for
+          environmental monitoring. We aim to bridge the gap between data and
+          action, helping communities make informed decisions for a better
+          tomorrow.
+        </p>
+        <h2>Contact Us</h2>
+        <p>Email: support@environmentalmonitoring.com</p>
+      </section>
+    </div>
+  </body>
+</html>
